@@ -17,6 +17,25 @@ main.ampla{max-width:1180px}
 .sang{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
+/* ── Banner de l'app (dalt de tot, sobre la capçalera) ─────────────────── */
+.banner{background:linear-gradient(100deg,#1E4F8F,#2F80ED);color:#fff}
+.banner .amplada{max-width:1180px;display:flex;align-items:center;gap:12px;min-height:60px;padding-top:8px;padding-bottom:8px}
+.banner-icona{width:42px;height:42px;border-radius:11px;flex-shrink:0}
+.banner p{flex:1;min-width:0;margin:0;line-height:1.25}
+.banner strong{display:block;font:700 15px/1.25 Sora,Inter,sans-serif}
+.banner p span{display:block;font-size:13.5px;color:#fff}
+.banner-boto{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:#fff;color:var(--nit);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.banner-boto:hover{background:var(--gel);color:var(--nit)}
+.banner-boto i{font-style:normal}
+.banner .play-ico{width:20px;height:20px;flex-shrink:0}
+.banner-tanca{flex-shrink:0;width:44px;height:44px;margin-right:-12px;border:0;background:none;color:#fff;font:400 24px/1 Inter,sans-serif;cursor:pointer;padding:0}
+.banner :focus-visible{outline-color:#fff}
+.ios .banner,.instalada .banner,.sense-banner .banner{display:none}
+.banner-curt{display:none}
+@media (max-width:700px){.banner-boto i{display:none}}
+@media (max-width:560px){.banner-llarg{display:none}.banner-curt{display:block}.banner .amplada{gap:10px}.banner-icona{width:38px;height:38px}.banner strong{font-size:14px}.banner p span{font-size:12px}.banner-boto{padding:0 12px;font-size:14px}.banner-tanca{width:34px;margin-left:-4px}}
+@media (max-width:350px){.banner-icona{display:none}}
+
 /* ── Capçalera ─────────────────────────────────────────────────────────── */
 .cap{position:sticky;top:0;z-index:50;background:rgba(11,29,49,.88);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
 .cap .amplada{max-width:1180px;display:flex;align-items:center;gap:6px 18px;min-height:var(--cap);flex-wrap:wrap}
