@@ -75,7 +75,6 @@
   // ── Format ───────────────────────────────────────────────────────────────
   const host = (url) => { try { return new URL(url).hostname.toLowerCase(); } catch (e) { return ''; } };
   const botiga = (url) => host(url).replace(/^www\./, '');
-  const conegut = (url) => { const h = host(url); return !!h && C.dominis.some((d) => h === d || h.endsWith('.' + d)); };
   const preu = (v) => v > 0 ? new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'EUR',
     minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(v) : '';
   const descompte = (c) => c.preuAnterior > c.preu && c.preuAnterior > 0 ? Math.round((1 - c.preu / c.preuAnterior) * 100) : null;
@@ -89,7 +88,7 @@
   const amagats = () => new Set(desa.get('ps-amagats', []));
   const vots = () => estat.usuari ? desa.get('ps-vots-' + estat.usuari.uid, {}) : {};
   function visible(c) {
-    return !c.ocult && c.denuncies < DENUNCIES && !amagats().has(c.id) && (c.revisat || conegut(c.url) || meu(c))
+    return !c.ocult && c.denuncies < DENUNCIES && !amagats().has(c.id) && (c.revisat || meu(c))
       && !c.caducat && !(c.caduca && c.caduca < avui());
   }
 
@@ -99,7 +98,7 @@
     const temp = c.graus >= 20 ? 'calent' : c.graus < 0 ? 'fred' : '';
     const preus = (c.preu > 0 ? `<strong>${preu(c.preu)}</strong>` : '') + (dte ? `<s>${preu(c.preuAnterior)}</s>` : '');
     const estacio = C.estacions[c.estacio] ? ` · 📍 ${esc(C.estacions[c.estacio])}` : '';
-    const revisio = !c.revisat && !conegut(c.url) ? ` · <em>${esc(T('chollos_en_revisio'))}</em>` : '';
+    const revisio = !c.revisat ? ` · <em>${esc(T('chollos_en_revisio'))}</em>` : '';
     const foto = c.imatge.startsWith('https://') ? `<img src="${esc(c.imatge)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
     return `<li class="chollo" id="c-${esc(c.id)}" data-id="${esc(c.id)}" data-cat="${cat}">`
       + `<a class="chollo-foto cat-${cat}" href="#c-${esc(c.id)}" data-obre tabindex="-1" aria-hidden="true"><span class="chollo-emoji">${EMOJI[cat]}</span>${foto}`
@@ -432,7 +431,7 @@
       await commit([{ update: { name: `${DOCS}/chollos/${id}`, fields }, currentDocument: { exists: false }, updateTransforms: [hora('creat')] },
         marca('darrer')]);
       $('#dlg-nou').close();
-      avisa(T(conegut(url) ? 'chollos_gracies' : 'chollos_gracies_revisio'));
+      avisa(T('chollos_gracies_revisio'));
       estat.ordre = 'nous'; estat.cat = 'tots';
       await carrega();
     } catch (e) { err(e.codi === 403 ? T('chollos_error_espera') : T('compte_error_xarxa')); } finally { boto.disabled = false; }

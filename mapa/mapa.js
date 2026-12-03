@@ -4,7 +4,7 @@
 // <div class="mapa" data-mapa="pistes" data-lat data-lon data-nordica>: el mapa de pistes d'una estació (fitxa).
 // <div class="mapa" data-mapa="general">: totes les estacions (els punts, a <script type="application/json" id="punts-mapa">).
 // Els textos, a <script type="application/json" id="textos-mapa">. Els botons .xip[data-d] ressalten un color
-// i .xip[data-pendents] mostra els pendents de més de 30°. El mapa no es carrega fins que es veu.
+// i .xip[data-pendents] mostra els pendents de més de 30°. El general es carrega quan es veu; el de pistes, en tocar-lo.
 
 const ARREL = new URL('.', import.meta.url).href;
 const DADES = 'https://shantiappslab.github.io/pirineu/';
@@ -458,15 +458,29 @@ async function obre(caixa) {
   return map;
 }
 
-// Es carrega quan s'acosta a la pantalla (MapLibre i les pistes pesen: no a qui no hi arriba)
-const caixes = document.querySelectorAll('.mapa[data-mapa]');
+const obreCaixa = (c) => obre(c).catch((err) => { console.error('mapa', err); c.classList.add('mapa-error'); });
+
+// El de pistes de la fitxa, només en tocar-lo (la caixa, el botó o un color): a dalt de tot de la pàgina, carregar-lo sol
+// eren ~4,5 MB (MapLibre, el relleu i les pistes) i 6 s de feina al mòbil (PageSpeed 42, 2/12/2026)
+document.querySelectorAll('.mapa[data-mapa="pistes"]').forEach((c) => {
+  const engega = () => {
+    if (c.classList.contains('mapa-obrint')) return;
+    c.classList.add('mapa-obrint');
+    obreCaixa(c);
+  };
+  c.addEventListener('click', engega);
+  (c.closest('section') || c).querySelectorAll('.xip').forEach((b) => b.addEventListener('click', engega));
+});
+
+// La resta (el mapa general) es carrega quan s'acosta a la pantalla
+const caixes = document.querySelectorAll('.mapa[data-mapa]:not([data-mapa="pistes"])');
 if ('IntersectionObserver' in window) {
   const obs = new IntersectionObserver((entrades) => entrades.forEach((en) => {
     if (!en.isIntersecting) return;
     obs.unobserve(en.target);
-    obre(en.target).catch((err) => { console.error('mapa', err); en.target.classList.add('mapa-error'); });
+    obreCaixa(en.target);
   }), { rootMargin: '300px' });
   caixes.forEach((c) => obs.observe(c));
 } else {
-  caixes.forEach((c) => obre(c).catch(() => c.classList.add('mapa-error')));
+  caixes.forEach(obreCaixa);
 }
