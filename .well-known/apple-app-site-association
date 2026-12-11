@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["W6DM4J37FV.com.shantiappslab.pirisnow"],
+        "components": [
+          {"/": "/es/estaciones/?*", "comment": "Fitxa d'una estació (no la llista): com els App Links d'Android"},
+          {"/": "/ca/estacions/?*"},
+          {"/": "/fr/stations/?*"},
+          {"/": "/en/resorts/?*"}
+        ]
+      }
+    ]
+  }
+}

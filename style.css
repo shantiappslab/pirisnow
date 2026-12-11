@@ -31,6 +31,9 @@ main.ampla{max-width:1180px}
 .banner-tanca{flex-shrink:0;width:44px;height:44px;margin-right:-12px;border:0;background:none;color:#fff;font:400 24px/1 Inter,sans-serif;cursor:pointer;padding:0}
 .banner :focus-visible{outline-color:#fff}
 .ios .banner,.instalada .banner,.sense-banner .banner{display:none}
+/* A l'ordinador, el banner porta els dos botons; al mòbil Android, només Google Play */
+.android .banner-ios{display:none}
+@media (max-width:700px){.banner-ios{display:none}}
 .banner-curt{display:none}
 @media (max-width:700px){.banner-boto i{display:none}}
 @media (max-width:560px){.banner-llarg{display:none}.banner-curt{display:block}.banner .amplada{gap:10px}.banner-icona{width:38px;height:38px}.banner strong{font-size:14px}.banner p span{font-size:12px}.banner-boto{padding:0 12px;font-size:14px}.banner-tanca{width:34px;margin-left:-4px}}
@@ -285,7 +288,8 @@ td.neu{font-weight:700;color:var(--obaga)}
 .boto-mini{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:12px;background:var(--nit);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 .boto-mini:hover{background:var(--obaga);color:#fff}
 .boto-mini .play-ico{width:18px;height:18px}
-@media (max-width:560px){.app-banda{flex-wrap:wrap}.app-banda p{flex:1 1 calc(100% - 60px)}.boto-mini{margin-left:52px}}
+.botons-mini{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+@media (max-width:560px){.app-banda{flex-wrap:wrap}.app-banda p{flex:1 1 calc(100% - 60px)}.botons-mini{margin-left:52px}}
 /* La píndola de baix (fitxes d'estació, mòbil): apareix en baixar i es pot tancar */
 .barra{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:8px;background:rgba(11,29,49,.94);color:#fff;text-decoration:none;border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 8px 24px rgba(11,29,49,.3);font-weight:700;font-size:14px;transform:translateY(160%);opacity:0;transition:transform .3s,opacity .3s;max-width:calc(100% - 24px)}
 .barra.vista{transform:none;opacity:1}
@@ -296,13 +300,13 @@ td.neu{font-weight:700;color:var(--obaga)}
 .barra.vista~.barra-tanca{display:block}
 .barra-ios{display:none}
 @media (min-width:880px){.barra,.barra-tanca{display:none!important}}
-.ios .boto-play,.ios .barra-play{display:none}
+.ios .boto-play:not(.boto-app-store),.ios .barra-play,.ios .boto-mini-play{display:none}
+.android .boto-app-store,.android .boto-mini-ios{display:none}
 .ios .boto-iphone{display:inline-flex}
 .ios .barra-ios{display:flex}
 .ios .iphone,.iphone:target{display:block}
-.ios .enllac-iphone,.ios .gratis-android,.ios .cta{display:none}
+.ios .enllac-iphone,.ios .gratis-android{display:none}
 .instalada .barra,.instalada .barra-tanca,.instalada .iphone,.instalada .boto-iphone,.instalada .enllac-iphone{display:none!important}
-.ios .app-promo .avantatges,.ios .app-promo .app-media{display:none}
 .ios.instalada .app-promo{display:none}
 
 /* ── Peu ───────────────────────────────────────────────────────────────── */
