@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Te invitan a un grupo · PiriSnow</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Mapa con tus amigos en directo, punto de reunión y chat.">
+<meta property="og:title" content="Te invitan a esquiar en grupo · PiriSnow">
+<meta property="og:description" content="Mapa con tus amigos en directo, punto de reunión y chat.">
+<meta property="og:image" content="https://pirisnow.app/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=b050d972">
+<style>.g-cap{background:linear-gradient(180deg,#0B1D31,#1E4F8F);color:#fff;text-align:center;padding:36px 20px 0;position:relative}
+.g-marca{font:700 30px/1 Sora,Inter,sans-serif;margin:0 0 22px;color:#fff;letter-spacing:-.02em}
+.g-avatars{display:flex;justify-content:center;margin:0 0 18px;min-height:8px}
+.g-avatars span{width:52px;height:52px;border-radius:50%;border:3px solid #fff;margin-left:-12px;display:grid;place-items:center;font:700 22px/1 Sora,Inter,sans-serif;color:#fff}
+.g-avatars span:first-child{margin-left:0}
+.g-convida{margin:0;font-size:19px;color:#D7E3F1}
+.g-cap h1{color:#fff;margin:8px auto 0;max-width:640px;font-size:clamp(30px,8vw,46px);overflow-wrap:anywhere}
+.g-cap svg{display:block;width:100%;height:110px;margin-top:22px}
+.g-info{text-align:center;color:var(--suau);margin:4px 16px 0;font-size:17px}
+.g-info p{margin:0 0 4px}
+.g-cos{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+.g-passos{background:#fff;border-radius:var(--radi);box-shadow:var(--ombra);padding:8px 22px;list-style:none;margin:0 0 18px}
+.g-passos li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--linia)}
+.g-passos li:first-child{border-top:0}
+.g-num{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--obaga);color:#fff;display:grid;place-items:center;font:700 18px/1 Sora,Inter,sans-serif}
+.g-passos strong{display:block;font:600 18px/1.3 Sora,Inter,sans-serif;color:var(--nit);margin-top:7px}
+.g-passos small{display:block;color:var(--suau);font-size:15px;margin-top:2px}
+.g-botons{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.g-botons a{flex:1 1 140px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;background:#111;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.g-botons a:hover{background:#000;color:#fff}
+.g-botons svg{width:22px;height:22px}
+.g-obre{display:block;text-align:center;border:2px solid #9AACC0;border-radius:999px;padding:13px 16px;font-weight:700;text-decoration:none;color:var(--obaga);margin:0 0 14px}
+.g-codi{text-align:center;color:var(--suau);font-size:14.5px;margin:0}
+.g-codi b{font:700 17px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--nit)}
+.g-av{background:#fff;border-radius:var(--radi);box-shadow:var(--ombra);padding:16px 22px;margin:0 0 18px;text-align:center}
+.g-av strong{display:block;color:var(--nit);font:600 18px/1.3 Sora,Inter,sans-serif}
+.g-av p{margin:4px 0 0;color:var(--suau)}
+[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="g-cap">
+<p class="g-marca">PiriSnow</p>
+<div class="g-avatars" id="g-avatars"></div>
+<p class="g-convida" id="g-convida"></p>
+<h1 id="g-nom"></h1>
+<svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#4A79AD" d="M0 70 48 46 130 82 200 40 282 74 352 50 400 64V110H0z"/><path fill="#F3F6FA" d="M0 110V96L60 66 132 92 208 58 272 90 330 70 400 96V110z"/></svg>
+</header>
+<div class="g-info"><p id="g-detall" hidden></p><p id="g-que"></p></div>
+<main class="g-cos">
+<div class="g-av" id="g-av" hidden><strong id="g-av-titol"></strong><p id="g-av-text"></p></div>
+<ol class="g-passos">
+<li><span class="g-num">1</span><div><strong data-t="pas1"></strong><div class="g-botons"><a id="g-play" href="https://play.google.com/store/apps/details?id=com.shantiappslab.vessant" rel="noopener"><svg class="play-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#EA4335" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0z"/></svg>Google Play</a><a id="g-ios" href="https://apps.apple.com/app/id6842908634" rel="noopener"><svg class="play-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>App Store</a></div></div></li>
+<li id="g-pas2"><span class="g-num">2</span><div><strong data-t="pas2"></strong><small data-t="pas2_text"></small></div></li>
+<li id="g-pas3"><span class="g-num">3</span><div><strong data-t="pas3"></strong><small id="g-pas3-text"></small></div></li>
+</ol>
+<a class="g-obre" id="g-obre" href="#" hidden></a>
+<p class="g-codi" id="g-codi"></p>
+</main>
+<script>var G={"t": {"es": {"titol": "Te invitan a un grupo · PiriSnow", "convida": "{a} te invita a esquiar en grupo", "convida_general": "Te invitan a esquiar en grupo", "grup": "Grupo {c}", "avui": "hoy", "persones": "{n} personas", "persona": "1 persona", "que": "Mapa con tus amigos en directo, punto de reunión y chat.", "pas1": "Descarga PiriSnow", "pas2": "Entra con tu cuenta", "pas2_text": "O créala en un momento", "pas3": "Te llevamos al grupo", "pas3_android": "Se abre solo al entrar en la app", "pas3_ios": "En iPhone, al terminar, vuelve a tocar este enlace", "ja": "¿Ya tienes PiriSnow? Abrir el grupo", "codi": "O en la app: Grupos del día › Tengo un código", "tancat": "Este grupo ya se ha cerrado", "tancat_text": "Los grupos del día se cierran a medianoche o cuando lo termina quien lo creó.", "no_existeix": "Este enlace no es de ningún grupo", "no_existeix_text": "Revisa que esté completo o pide que te lo vuelvan a enviar."}, "ca": {"titol": "Et conviden a un grup · PiriSnow", "convida": "{a} et convida a esquiar en grup", "convida_general": "Et conviden a esquiar en grup", "grup": "Grup {c}", "avui": "avui", "persones": "{n} persones", "persona": "1 persona", "que": "Mapa amb els amics en directe, punt de trobada i xat.", "pas1": "Baixa PiriSnow", "pas2": "Entra amb el teu compte", "pas2_text": "O crea'l en un moment", "pas3": "Et portem al grup", "pas3_android": "S'obre sol en entrar a l'app", "pas3_ios": "A l'iPhone, quan acabis, torna a tocar aquest enllaç", "ja": "Ja tens PiriSnow? Obre el grup", "codi": "O a l'app: Grups del dia › Tinc un codi", "tancat": "Aquest grup ja s'ha tancat", "tancat_text": "Els grups del dia es tanquen a mitjanit o quan l'acaba qui el va crear.", "no_existeix": "Aquest enllaç no és de cap grup", "no_existeix_text": "Revisa que sigui sencer o demana que te'l tornin a enviar."}, "fr": {"titol": "On t'invite dans un groupe · PiriSnow", "convida": "{a} t'invite à skier en groupe", "convida_general": "On t'invite à skier en groupe", "grup": "Groupe {c}", "avui": "aujourd'hui", "persones": "{n} personnes", "persona": "1 personne", "que": "Carte avec tes amis en direct, point de rendez-vous et chat.", "pas1": "Télécharge PiriSnow", "pas2": "Connecte-toi à ton compte", "pas2_text": "Ou crée-le en un instant", "pas3": "On t'emmène dans le groupe", "pas3_android": "Il s'ouvre tout seul dans l'app", "pas3_ios": "Sur iPhone, une fois fini, touche à nouveau ce lien", "ja": "Tu as déjà PiriSnow ? Ouvrir le groupe", "codi": "Ou dans l'app : Groupes du jour › J'ai un code", "tancat": "Ce groupe est déjà fermé", "tancat_text": "Les groupes du jour ferment à minuit ou quand leur créateur les termine.", "no_existeix": "Ce lien ne correspond à aucun groupe", "no_existeix_text": "Vérifie qu'il est complet ou demande qu'on te le renvoie."}, "en": {"titol": "You're invited to a group · PiriSnow", "convida": "{a} invites you to ski together", "convida_general": "You're invited to ski together", "grup": "Group {c}", "avui": "today", "persones": "{n} people", "persona": "1 person", "que": "Live map with your friends, meeting point and chat.", "pas1": "Download PiriSnow", "pas2": "Sign in to your account", "pas2_text": "Or create one in a moment", "pas3": "We'll take you to the group", "pas3_android": "It opens by itself in the app", "pas3_ios": "On iPhone, when you're done, tap this link again", "ja": "Already have PiriSnow? Open the group", "codi": "Or in the app: Day groups › I have a code", "tancat": "This group has already closed", "tancat_text": "Day groups close at midnight or when their creator ends them.", "no_existeix": "This link isn't from any group", "no_existeix_text": "Check it's complete or ask for it to be sent again."}}, "colors": ["#1E6FD9", "#EF7A1A", "#1FA463", "#8E44C9", "#D9452B", "#00897B", "#8D6E63", "#C2185B"], "estacions": {"aransa": "Aransa", "artouste": "Artouste", "ascou-pailheres": "Ascou-Pailhères", "astun": "Astún", "ax-3-domaines": "Ax 3 Domaines", "baqueira-beret": "Baqueira Beret", "bourg-doueil": "Bourg-d'Oueil", "boi-taull": "Boí Taüll", "cambre-daze": "Cambre d'Aze", "payolle": "Campan - Payolle (espace nordique)", "candanchu": "Candanchú", "candanchu-fondo": "Candanchú - esquí de fondo", "cauterets": "Cauterets (Cirque du Lys + Pont d'Espagne)", "cerler": "Cerler", "issarbe": "Domaine nordique d'Issarbe", "le-somport": "Espace Somport (Le Somport)", "val-dazun": "Espace nordique du Val d'Azun (Col du Soulor - Couraduque)", "panticosa-fondo": "Espacio Nórdico Balneario de Panticosa", "oza-gabardito": "Espacio Nórdico Oza-Gabardito", "linza": "Espacio Nórdico de Linza", "lizara": "Espacio Nórdico de Lizara", "pineta": "Espacio Nórdico de Pineta", "espot": "Espot Esquí", "font-romeu-pyrenees-2000": "Font-Romeu Pyrénées 2000", "formigal-panticosa": "Formigal-Panticosa", "formigueres": "Formiguères", "gavarnie-gedre": "Gavarnie-Gèdre (Les Espécières)", "goulier": "Goulier Neige", "gourette": "Gourette", "grand-tourmalet": "Grand Tourmalet (Barèges - La Mongie)", "grandvalira": "Grandvalira", "guils-fontanera": "Guils Fontanera", "guzet": "Guzet", "hautacam": "Hautacam", "abodi-irati": "Irati-Abodi (Centro de Montaña Irati-Abodi)", "la-molina": "La Molina", "la-pierre-saint-martin": "La Pierre Saint-Martin", "la-quillane": "La Quillane", "larra-belagua": "Larra-Belagua", "le-chioula": "Le Chioula", "le-mourtis": "Le Mourtis", "les-angles": "Les Angles", "les-monts-dolmes": "Les Monts d'Olmes", "llanos-del-hospital": "Llanos del Hospital", "lles-de-cerdanya": "Lles de Cerdanya", "luchon-superbagneres": "Luchon-Superbagnères", "luz-ardiden": "Luz Ardiden", "masella": "Masella", "mijanes-donezan": "Mijanès-Donezan", "naturland": "Naturland (La Rabassa)", "nistos": "Nistos (Cap Nestès)", "ordino-arcalis": "Ordino Arcalís", "pal-arinsal": "Pal Arinsal", "peyragudes": "Peyragudes", "piau-engaly": "Piau-Engaly", "plateau-de-beille": "Plateau de Beille", "port-aine": "Port Ainé", "port-del-comte": "Port del Comte", "porte-puymorens": "Porté-Puymorens", "puyvalador": "Puyvalador", "rasos-de-peguera": "Rasos de Peguera", "saint-lary": "Saint-Lary (Pla d'Adet, Espiaube, Vallon du Portet)", "sant-joan-de-lerm": "Sant Joan de l'Erm", "capcir-nordique": "Station Nordique du Capcir (Col de la Llose, La Quillane, Forêt de la Matte)", "tavascan": "Tavascan - Pleta del Prat", "tuixent-la-vansa": "Tuixent - La Vansa", "val-louron": "Val Louron", "vall-de-nuria": "Vall de Núria", "vallter-2000": "Vallter", "viros-vallferrera": "Virós - Vallferrera (Bosc de Virós)"}, "api": "https://pirisnow-grups.shantilab.workers.dev", "play": "https://play.google.com/store/apps/details?id=com.shantiappslab.vessant", "ios": "https://apps.apple.com/app/id6842908634", "pt": "129928797", "paquet": "com.shantiappslab.vessant"};</script>
+<script>(function(){
+var q=new URLSearchParams(location.search),c=(q.get("c")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,10);
+var n=navigator,ls=(n.languages&&n.languages.length?n.languages:[n.language||"es"]).map(function(l){return String(l).slice(0,2).toLowerCase()});
+var id="es";for(var i=0;i<ls.length;i++){if(G.t[ls[i]]){id=ls[i];break}}
+var T=G.t[id],$=function(x){return document.getElementById(x)};
+document.documentElement.lang=id;document.title=T.titol;
+[].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=T[e.getAttribute("data-t")]});
+var u=n.userAgent,android=/Android/i.test(u),ios=/iPhone|iPad|iPod/.test(u)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);
+$("g-convida").textContent=T.convida_general;$("g-nom").textContent=c?T.grup.replace("{c}",c):"PiriSnow";
+$("g-que").textContent=T.que;$("g-pas3-text").textContent=ios?T.pas3_ios:T.pas3_android;
+if(c){var cd=$("g-codi");cd.textContent=T.codi+" ";var b=document.createElement("b");b.textContent=c;cd.appendChild(b)}
+var ref="utm_source=grupo&utm_medium=grupo&utm_campaign=grupo"+(c?"&utm_content="+c:"");
+$("g-play").href=G.play+(G.play.indexOf("?")<0?"?":"&")+"referrer="+encodeURIComponent(ref);
+if($("g-ios")&&G.pt)$("g-ios").href=G.ios+(G.ios.indexOf("?")<0?"?":"&")+"pt="+G.pt+"&ct=grupo&mt=8";
+if(ios&&$("g-play"))$("g-play").hidden=true;if(android&&$("g-ios"))$("g-ios").hidden=true;
+if(c&&android){var o=$("g-obre");o.textContent=T.ja;o.hidden=false;
+o.href="intent://pirisnow.app/g/"+c+"#Intent;scheme=https;package="+G.paquet+";S.browser_fallback_url="+encodeURIComponent($("g-play").href)+";end"}
+function avis(t,x){$("g-av-titol").textContent=T[t];$("g-av-text").textContent=T[x];$("g-av").hidden=false;
+$("g-pas3").hidden=true;$("g-obre").hidden=true;$("g-codi").hidden=true}
+if(!c||!G.api)return;
+fetch(G.api+"/v1/grups/"+c+"/web").then(function(r){
+if(r.status===410){avis("tancat","tancat_text");return}
+if(r.status===404){avis("no_existeix","no_existeix_text");return}
+if(!r.ok)return;return r.json().then(function(g){
+if(g.aliasAdmin)$("g-convida").textContent=T.convida.replace("{a}",g.aliasAdmin);
+if(g.nom)$("g-nom").textContent=g.nom;
+var av=$("g-avatars");(g.inicials||[]).forEach(function(m){var s=document.createElement("span");s.textContent=m.l;
+s.style.background=G.colors[m.c]||G.colors[0];av.appendChild(s)});
+var d=[];if(G.estacions[g.estacio])d.push(G.estacions[g.estacio]);d.push(T.avui);
+if(g.n)d.push(g.n===1?T.persona:T.persones.replace("{n}",g.n));$("g-detall").textContent=d.join(" · ");$("g-detall").hidden=false})
+}).catch(function(){});
+})();</script>
+</body>
+</html>
