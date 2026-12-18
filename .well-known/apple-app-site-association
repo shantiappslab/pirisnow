@@ -7,8 +7,7 @@
           {"/": "/es/estaciones/?*", "comment": "Fitxa d'una estació (no la llista): com els App Links d'Android"},
           {"/": "/ca/estacions/?*"},
           {"/": "/fr/stations/?*"},
-          {"/": "/en/resorts/?*"},
-          {"/": "/g/*", "comment": "Grup del dia"}
+          {"/": "/en/resorts/?*"}
         ]
       }
     ]
